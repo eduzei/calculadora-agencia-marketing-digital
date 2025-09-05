@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Resultados Para Time Comercial - Agência de Marketing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1587825045434-2ba4ab4963dd?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #374151; /* gray-700 */
+        }
+
+        /* Overlay para melhorar a legibilidade do texto sobre a imagem de fundo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(249, 250, 251, 0.7); /* gray-50 com opacidade */
+            z-index: -1;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(229, 231, 235, 0.9); /* gray-200 */
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+        }
+        .card:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        .card h2 {
+            color: #1f2937; /* gray-800 */
+            border-bottom-color: #e5e7eb; /* gray-200 */
+        }
+
+        label {
+            color: #4b5563; /* gray-600 */
+            font-weight: 500;
+        }
+
+        input[type=number] {
+            background-color: #f9fafb; /* gray-50 */
+            border: 1px solid #d1d5db; /* gray-300 */
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            width: 100%;
+            color: #111827; /* gray-900 */
+            transition: all 0.2s;
+            text-align: right;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+        input[type=number]:focus {
+            outline: none;
+            border-color: #22c55e; /* green-500 */
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+        }
+        input::placeholder {
+            color: #9ca3af; /* gray-400 */
+        }
+        
+        .calculated-field {
+            background-color: #f3f4f6; /* gray-100 */
+            color: #1f2937; /* gray-800 */
+            font-weight: 600;
+        }
+
+        .roi-display {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700;
+            text-align: center;
+            padding: 1rem 0;
+            transition: color 0.3s ease;
+        }
+        .text-green-600 {
+            color: #166534 !important; /* green-800 */
+        }
+        .text-red-600 {
+            color: #b91c1c !important; /* red-700 */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="w-full max-w-4xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Calculadora de Resultados Para Time Comercial</h1>
+            <p class="text-lg text-gray-600 mt-2">Agência de Marketing Digital</p>
+        </header>
+
+        <main id="dashboard" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Seção 1: Desempenho do Time Comercial -->
+            <section class="card space-y-4">
+                <h2 class="text-xl font-semibold border-b pb-2">1. Desempenho do Time Comercial</h2>
+                <div>
+                    <label for="leadsContactados" class="block text-sm mb-1">Leads Contactados</label>
+                    <input type="number" id="leadsContactados">
+                </div>
+                <div>
+                    <label for="taxaConversaoLeadProposta" class="block text-sm mb-1">Taxa de Conversão (Lead p/ Proposta %)</label>
+                    <input type="number" id="taxaConversaoLeadProposta" class="calculated-field" placeholder="0,00" step="0.01">
+                </div>
+                 <div>
+                    <label for="propostasEnviadas" class="block text-sm mb-1">Propostas Enviadas</label>
+                    <input type="number" id="propostasEnviadas">
+                </div>
+                <div>
+                    <label for="taxaFechamento" class="block text-sm mb-1">Taxa de Fechamento (Proposta p/ Cliente %)</label>
+                    <input type="number" id="taxaFechamento" class="calculated-field" placeholder="0,00" step="0.01">
+                </div>
+                <div>
+                    <label for="clientesFechados" class="block text-sm mb-1">Clientes Fechados</label>
+                    <input type="number" id="clientesFechados">
+                </div>
+                <div>
+                    <label for="ticketMedioSetup" class="block text-sm mb-1">Ticket Médio (Taxa de Setup) (R$)</label>
+                    <input type="number" id="ticketMedioSetup" step="0.01">
+                </div>
+                <div>
+                    <label for="ticketMedioMensalidade" class="block text-sm mb-1">Ticket Médio (Mensalidade/Recorrência) (R$)</label>
+                    <input type="number" id="ticketMedioMensalidade" step="0.01">
+                </div>
+                 <div>
+                    <label for="faturamentoSetup" class="block text-sm mb-1">Faturamento de Setup (R$)</label>
+                    <input type="number" id="faturamentoSetup" class="calculated-field" placeholder="0,00" step="0.01">
+                </div>
+                <div>
+                    <label for="taxaComissao" class="block text-sm mb-1">Taxa de Comissionamento (%)</label>
+                    <input type="number" id="taxaComissao" step="0.01">
+                </div>
+                <div>
+                    <label for="comissaoTotal" class="block text-sm mb-1">Comissão Total (R$)</label>
+                    <input type="number" id="comissaoTotal" class="calculated-field" placeholder="0,00" step="0.01">
+                </div>
+                 <div>
+                    <label for="custosVariaveisComercial" class="block text-sm mb-1">Custos Variáveis Time Comercial (R$)</label>
+                    <input type="number" id="custosVariaveisComercial" step="0.01">
+                </div>
+            </section>
+
+            <!-- Seção 2: Resultados da Agência -->
+            <section class="card space-y-4 flex flex-col">
+                <h2 class="text-xl font-semibold border-b pb-2">2. Resultados da Agência</h2>
+                <div>
+                    <label for="custosFixosAgencia" class="block text-sm mb-1">Custos Fixos da Agência (R$)</label>
+                    <input type="number" id="custosFixosAgencia" step="0.01">
+                </div>
+                 <div>
+                    <label for="novoMrrAdicionado" class="block text-sm mb-1">Novo MRR Adicionado (R$)</label>
+                    <input type="number" id="novoMrrAdicionado" class="calculated-field" placeholder="0,00" step="0.01" readonly>
+                </div>
+                <div>
+                    <label for="resultadoFinal" class="block text-sm mb-1">Lucro/Prejuízo do Mês (R$)</label>
+                    <input type="number" id="resultadoFinal" class="calculated-field" placeholder="0,00" step="0.01" readonly>
+                </div>
+                <div class="flex-grow flex flex-col justify-center items-center mt-4">
+                     <label class="block text-sm text-center mb-1">ROI (Retorno Sobre Investimento)</label>
+                     <div id="roiDisplay" class="roi-display">0,00%</div>
+                     <p class="text-xs text-gray-500 text-center">O ROI mede o lucro ou prejuízo em relação aos custos.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Flag para evitar loops infinitos durante os cálculos
+        let isUpdating = false;
+
+        // Objeto para armazenar referências aos elementos do DOM
+        const elements = {};
+        const fieldIds = [
+            'leadsContactados', 'taxaConversaoLeadProposta', 'propostasEnviadas', 'clientesFechados', 'taxaFechamento', 
+            'ticketMedioSetup', 'ticketMedioMensalidade', 'faturamentoSetup', 'taxaComissao', 'comissaoTotal',
+            'custosVariaveisComercial', 'custosFixosAgencia', 'novoMrrAdicionado', 'resultadoFinal'
+        ];
+        
+        const formatNumber = (num) => num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        // Função para pegar o valor numérico de um campo
+        const getValue = (id) => parseFloat(elements[id].value.replace(/\./g, '').replace(',', '.')) || 0;
+
+        // Função para definir o valor de um campo, formatando-o
+        const setValue = (id, value) => {
+            if (document.activeElement.id === id) return; // Não atualiza o campo que está sendo editado
+            const el = elements[id];
+
+            if (!el.readOnly && !el.classList.contains('calculated-field') && value === 0) {
+                el.value = '';
+                return;
+            }
+
+            if (isFinite(value)) {
+                const isInteger = !el.step || el.step === '1';
+                
+                if (isInteger) {
+                    el.value = Math.round(value);
+                } else {
+                    el.value = value.toFixed(2).replace('.', ',');
+                }
+            } else {
+                el.value = '';
+            }
+        };
+
+        function updateDashboard(senderId) {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            // --- LER VALORES ---
+            const leadsContactados = getValue('leadsContactados');
+            let taxaConversaoLeadProposta = getValue('taxaConversaoLeadProposta');
+            let propostasEnviadas = getValue('propostasEnviadas');
+            let clientesFechados = getValue('clientesFechados');
+            let taxaFechamento = getValue('taxaFechamento');
+            let ticketMedioSetup = getValue('ticketMedioSetup');
+            const ticketMedioMensalidade = getValue('ticketMedioMensalidade');
+            let faturamentoSetup = getValue('faturamentoSetup');
+            let taxaComissao = getValue('taxaComissao');
+            let comissaoTotal = getValue('comissaoTotal');
+            const custosVariaveisComercial = getValue('custosVariaveisComercial');
+            const custosFixosAgencia = getValue('custosFixosAgencia');
+
+            // --- LÓGICA BIDIRECIONAL ---
+
+            // Seção 1: Time Comercial
+            if (senderId === 'taxaConversaoLeadProposta' && leadsContactados > 0) {
+                propostasEnviadas = leadsContactados * (taxaConversaoLeadProposta / 100);
+            } else if (senderId === 'taxaFechamento' && propostasEnviadas > 0) {
+                clientesFechados = propostasEnviadas * (taxaFechamento / 100);
+            } else if (senderId === 'faturamentoSetup' && clientesFechados > 0) {
+                ticketMedioSetup = faturamentoSetup / clientesFechados;
+            } else if (senderId === 'comissaoTotal' && faturamentoSetup > 0) {
+                taxaComissao = (comissaoTotal / faturamentoSetup) * 100;
+            }
+            
+            if(senderId !== 'taxaConversaoLeadProposta' && leadsContactados > 0 && propostasEnviadas > 0) {
+                taxaConversaoLeadProposta = (propostasEnviadas / leadsContactados) * 100;
+            } else if (senderId !== 'taxaConversaoLeadProposta' && leadsContactados === 0) {
+                taxaConversaoLeadProposta = 0;
+            }
+
+            if (senderId !== 'taxaFechamento' && propostasEnviadas > 0 && clientesFechados > 0) {
+                 taxaFechamento = (clientesFechados / propostasEnviadas) * 100;
+            } else if (senderId !== 'taxaFechamento' && propostasEnviadas === 0){
+                taxaFechamento = 0;
+            }
+
+            if (senderId !== 'faturamentoSetup') {
+                faturamentoSetup = clientesFechados * ticketMedioSetup;
+            }
+            if (senderId !== 'comissaoTotal') {
+                comissaoTotal = faturamentoSetup * (taxaComissao / 100);
+            }
+
+            // Seção 2: Agência
+            const novoMrrAdicionado = clientesFechados * ticketMedioMensalidade;
+            const totalCustos = comissaoTotal + custosFixosAgencia + custosVariaveisComercial;
+            const resultadoFinal = faturamentoSetup - totalCustos;
+            const roi = totalCustos > 0 ? (resultadoFinal / totalCustos) * 100 : 0;
+
+            // --- ATUALIZAR INTERFACE ---
+            setValue('propostasEnviadas', propostasEnviadas);
+            setValue('taxaConversaoLeadProposta', taxaConversaoLeadProposta);
+            setValue('clientesFechados', clientesFechados);
+            setValue('taxaFechamento', taxaFechamento);
+            setValue('ticketMedioSetup', ticketMedioSetup);
+            setValue('faturamentoSetup', faturamentoSetup);
+            setValue('taxaComissao', taxaComissao);
+            setValue('comissaoTotal', comissaoTotal);
+
+            setValue('novoMrrAdicionado', novoMrrAdicionado);
+            setValue('resultadoFinal', resultadoFinal);
+            
+            // Atualiza e colore o resultado final
+            const resultadoEl = elements['resultadoFinal'];
+            resultadoEl.classList.remove('text-green-600', 'text-red-600');
+            if (resultadoFinal > 0) {
+                resultadoEl.classList.add('text-green-600');
+            } else if (resultadoFinal < 0) {
+                resultadoEl.classList.add('text-red-600');
+            }
+            
+            // Atualiza e colore o ROI
+            const roiEl = elements['roiDisplay'];
+            roiEl.textContent = roi.toFixed(2).replace('.', ',') + '%';
+            roiEl.classList.remove('text-green-600', 'text-red-600');
+             if (roi > 0) {
+                roiEl.classList.add('text-green-600');
+            } else if (roi < 0) {
+                roiEl.classList.add('text-red-600');
+            }
+
+
+            isUpdating = false;
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            fieldIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    elements[id] = el;
+                    el.addEventListener('input', () => updateDashboard(id));
+                } else {
+                    console.error('Element not found:', id);
+                }
+            });
+            // Adiciona o display do ROI ao objeto de elementos
+            elements['roiDisplay'] = document.getElementById('roiDisplay');
+
+            updateDashboard(null); // Executa o cálculo inicial
+        });
+    </script>
+</body>
+</html>
+
